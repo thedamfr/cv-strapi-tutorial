@@ -37,15 +37,16 @@ services:
     restart: unless-stopped
 
   strapi:
-    image: node:20-alpine
-    working_dir: /app
-    command: sh -c "npm install && npm run develop"
+    build:
+      context: ./cms
+      dockerfile: Dockerfile
     ports:
       - "1337:1337"
-    volumes:
-      - ./cms:/app
+    env_file:
+      - ./cms/.env
     environment:
-      - NODE_ENV=development
+      - NODE_ENV=production
+      - DATABASE_HOST=postgres
     depends_on:
       - postgres
     restart: unless-stopped
