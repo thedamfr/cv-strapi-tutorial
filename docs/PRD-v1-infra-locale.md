@@ -11,7 +11,10 @@ L’objectif est uniquement de poser une infrastructure locale cohérente et ré
 ## Objectif
 Mettre en place une infrastructure locale minimale, via Docker Compose, comprenant :
 - une base de données relationnelle (Postgres),
-- un stockage objet compatible S3 (MinIO).
+- un stockage objet compatible S3 (MinIO),
+- le site Next.js (pour un déploiement complet).
+
+**Note importante :** En développement quotidien, le site Next.js sera lancé avec `npm run dev` en local pour bénéficier du hot reload optimal. Le service Next.js dans Docker est configuré en mode production (build + start) et est prévu pour les environnements de production ou pour tester l'infrastructure complète.
 
 Cette infrastructure servira plus tard au CMS, mais ne doit rien imposer pour l’instant.
 
@@ -20,7 +23,7 @@ Cette infrastructure servira plus tard au CMS, mais ne doit rien imposer pour l�
 ## Hors scope explicite
 - Pas de Strapi
 - Pas de CMS
-- Pas de lien avec le site statique
+
 - Pas de migration, seed ou script avancé
 - Pas de configuration applicative “future-proof”
 
@@ -47,6 +50,14 @@ Il doit définir uniquement les services suivants :
 - Console d’administration accessible via un port exposé
 - Volume Docker pour la persistance
 - Aucun bucket pré-créé
+#### Next.js (site statique)
+- Image Node.js (version LTS)
+- Montage du dossier `site-statique/` en volume
+- Installation des dépendances au démarrage
+- Build de l'application (`npm run build`)
+- Exécution en mode production (`npm start`)
+- Port exposé pour accès local (ex: 3000)
+- **Usage :** Ce service est destiné aux déploiements complets en mode production. En développement quotidien, privilégier `npm run dev` en local pour le hot reload.
 
 ---
 
@@ -61,11 +72,13 @@ Cette étape ne fait pas partie de v1 et sera traitée explicitement plus tard d
 ---
 
 ## Contraintes importantes
-- L’infrastructure doit démarrer avec la commande :
+- L'infrastructure complète doit démarrer avec la commande :
   ```bash
   docker compose up
   ```
-- Les services doivent être indépendants du site statique
+- Postgres et MinIO doivent être indépendants du site Next.js
+- Le site Next.js dans Docker doit être en mode production (optimisé)
+- En développement quotidien, on peut lancer uniquement Postgres + MinIO et le Next.js en local
 - Aucun service ne doit dépendre d’un autre inutilement
 - Le fichier doit être lisible et pédagogique
 - Pas d’optimisation prématurée
@@ -90,12 +103,13 @@ Le contenu de `site-statique/` ne doit pas être modifié.
 ---
 
 ## Critères de succès
-- `docker compose up` démarre Postgres et MinIO sans erreur
+- `docker compose up` démarre Postgres, MinIO et Next.js sans erreur
 - Les volumes persistent après un restart
-- Les ports exposés permettent d’accéder :
+- Les ports exposés permettent d'accéder :
   - à Postgres
   - à la console MinIO
-- Aucun impact sur le site statique
+  - au site Next.js
+- Le hot reload fonctionne sur le site Next.js
 
 ---
 
