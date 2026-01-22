@@ -67,26 +67,20 @@ Le site est accessible sur http://localhost:3000.
 Et la suite ?
 Les prochaines étapes du walkthrough seront ajoutées progressivement, sous forme de nouveaux tags Git :
 
-ajout d’une infrastructure locale
+* ajout d’une infrastructure locale
 
-ajout d’un backoffice CMS avec Strapi
+* ajout d’un backoffice CMS avec Strapi
 
-CMS-isation progressive du site
+* CMS-isation progressive du site
 
-ajout d’une section blog
+* ajout d’une section blog
 
 Chaque étape correspondra à un tag explicite, permettant de naviguer dans l’évolution du projet.
 
 Important
 Ce projet est pédagogique.
 
-Il est conçu pour être :
-
-lu,
-
-compris,
-
-exploré.
+Il est conçu pour être : lu, compris, exploré.
 
 Pas pour être déployé tel quel en production.
 
