@@ -36,12 +36,11 @@ C’est ce point de départ qui servira de base pour la CMS-isation dans les pro
 ---
 
 ## Structure du projet
-
-.
+```
 ├── site-statique/ # Le site Next.js, entièrement hardcodé
 ├── docs/ # Notes et repères du walkthrough
 ├── README.md
-
+```
 
 - `site-statique/`  
   Contient le site web statique.  
