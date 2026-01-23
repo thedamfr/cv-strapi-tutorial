@@ -1,13 +1,18 @@
 import Image from "next/image";
+import { getResume, getAvatarUrl } from "@/services/strapi";
 
-export default function Home() {
+export default async function Home() {
+  // Récupérer les données du resume depuis Strapi
+  const resume = await getResume();
+  const avatarUrl = getAvatarUrl(resume);
+  
   return (
     <div className="min-h-screen bg-gray-50">
       <main className="max-w-4xl mx-auto px-6 py-12">
         {/* Header */}
         <header className="mb-12 flex items-start gap-6">
           <Image
-            src="/resume-pic-CK.png"
+            src={avatarUrl || "/resume-pic-CK.png"}
             alt="Clark Kent"
             width={128}
             height={128}
