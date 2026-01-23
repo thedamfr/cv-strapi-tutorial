@@ -20,6 +20,9 @@
         "videos",
         "audios"
       ]
+    },
+    "fullName": {
+      "type": "string"
     }
   }
 }

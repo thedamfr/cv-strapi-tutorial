@@ -19,6 +19,7 @@ interface StrapiResume {
     id: number;
     documentId: string;
     avatar?: StrapiMedia;
+    fullName?: string;
     createdAt: string;
     updatedAt: string;
     publishedAt: string;
@@ -62,4 +63,11 @@ export function getAvatarUrl(resume: StrapiResume | null): string | null {
   }
 
   return avatarUrl;
+}
+
+/**
+ * Extrait le nom complet depuis les données du resume
+ */
+export function getFullName(resume: StrapiResume | null): string | null {
+  return resume?.data?.fullName || null;
 }
