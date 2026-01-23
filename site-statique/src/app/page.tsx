@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { getResume, getAvatarUrl, getFullName } from "@/services/strapi";
+import { fetchResumeFromStrapi, buildAvatarUrl } from "@/services/strapi";
 
 export default async function Home() {
   // Récupérer les données du resume depuis Strapi
-  const resume = await getResume();
-  const avatarUrl = getAvatarUrl(resume);
-  const fullName = getFullName(resume);
+  const resume = await fetchResumeFromStrapi();
+  const avatarUrl = resume?.data?.avatar?.url ? buildAvatarUrl(resume.data.avatar.url) : null;
+  const fullName = resume?.data?.fullName;
   
   return (
     <div className="min-h-screen bg-gray-50">
@@ -21,7 +21,7 @@ export default async function Home() {
             priority
           />
           <div>
-            <h1 className="text-4xl font-bold text-gray-900 mb-2">{fullName || "Clark Kent"}</h1>
+            <h1 className="text-4xl font-bold text-gray-900 mb-2">{fullName ?? "Clark Kent"}</h1>
             <p className="text-xl text-gray-600">Journaliste d'investigation</p>
             <p className="text-gray-500 mt-1">📍 Metropolis</p>
           </div>
