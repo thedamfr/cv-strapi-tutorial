@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_resume_skill_items",
+  "info": {
+    "displayName": "SkillItem",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "level": {
+      "type": "string"
+    }
+  }
+}

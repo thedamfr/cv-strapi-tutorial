@@ -4,8 +4,8 @@ import { fetchResumeFromStrapi, buildAvatarUrl } from "@/services/strapi";
 export default async function Home() {
   // Récupérer les données du resume depuis Strapi
   const resume = await fetchResumeFromStrapi();
-  const avatarUrl = resume?.data?.avatar?.url ? buildAvatarUrl(resume.data.avatar.url) : null;
-  const fullName = resume?.data?.fullName;
+  const data = resume?.data;
+  const avatarUrl = data?.avatar?.url ? buildAvatarUrl(data.avatar.url) : null;
   
   return (
     <div className="min-h-screen bg-gray-50">
@@ -14,16 +14,16 @@ export default async function Home() {
         <header className="mb-12 flex items-start gap-6">
           <Image
             src={avatarUrl || "/resume-pic-CK.png"}
-            alt="Clark Kent"
+            alt={data?.fullName ?? "Clark Kent"}
             width={128}
             height={128}
             className="rounded-full shadow-lg object-cover flex-shrink-0"
             priority
           />
           <div>
-            <h1 className="text-4xl font-bold text-gray-900 mb-2">{fullName ?? "Clark Kent"}</h1>
-            <p className="text-xl text-gray-600">Journaliste d'investigation</p>
-            <p className="text-gray-500 mt-1">📍 Metropolis</p>
+            <h1 className="text-4xl font-bold text-gray-900 mb-2">{data?.fullName ?? "Clark Kent"}</h1>
+            <p className="text-xl text-gray-600">{data?.jobTitle ?? "Journaliste d'investigation"}</p>
+            <p className="text-gray-500 mt-1">📍 {data?.location ?? "Metropolis"}</p>
           </div>
         </header>
 
@@ -31,121 +31,103 @@ export default async function Home() {
         <section className="mb-12 bg-white rounded-lg shadow-sm p-6">
           <h2 className="text-2xl font-semibold text-gray-900 mb-4">À propos</h2>
           <p className="text-gray-700 leading-relaxed">
-            Journaliste passionné par la vérité et la justice, je me consacre à informer le public 
+            {data?.about ?? `Journaliste passionné par la vérité et la justice, je me consacre à informer le public 
             sur les enjeux qui façonnent notre société. Mon travail au Daily Planet me permet de 
             couvrir les événements majeurs de Metropolis et au-delà, avec un engagement constant 
-            envers l'intégrité journalistique.
+            envers l'intégrité journalistique.`}
           </p>
         </section>
 
         {/* Compétences */}
-        <section className="mb-12 bg-white rounded-lg shadow-sm p-6">
-          <h2 className="text-2xl font-semibold text-gray-900 mb-4">Compétences</h2>
-          <div className="grid md:grid-cols-2 gap-4">
-            <div>
-              <h3 className="font-semibold text-gray-900 mb-2">Journalisme</h3>
-              <ul className="text-gray-700 space-y-1">
-                <li>• Rédaction et édition d'articles</li>
-                <li>• Investigation et vérification des faits</li>
-                <li>• Interviews et reportages sur le terrain</li>
-              </ul>
+        {data?.skills && data.skills.length > 0 && (
+          <section className="mb-12 bg-white rounded-lg shadow-sm p-6">
+            <h2 className="text-2xl font-semibold text-gray-900 mb-4">Compétences</h2>
+            <div className="grid md:grid-cols-2 gap-4">
+              {data.skills.map((category) => (
+                <div key={category.id}>
+                  <h3 className="font-semibold text-gray-900 mb-2">{category.name}</h3>
+                  {category.items && category.items.length > 0 && (
+                    <ul className="text-gray-700 space-y-1">
+                      {category.items.map((item) => (
+                        <li key={item.id}>
+                          • {item.name}
+                          {item.level && <span className="text-gray-500"> ({item.level})</span>}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
             </div>
-            <div>
-              <h3 className="font-semibold text-gray-900 mb-2">Compétences techniques</h3>
-              <ul className="text-gray-700 space-y-1">
-                <li>• Recherche documentaire approfondie</li>
-                <li>• Analyse de données et sources</li>
-                <li>• Photographie et documentation visuelle</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-semibold text-gray-900 mb-2">Langues</h3>
-              <ul className="text-gray-700 space-y-1">
-                <li>• Anglais (langue maternelle)</li>
-                <li>• Espagnol (courant)</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-semibold text-gray-900 mb-2">Qualités professionnelles</h3>
-              <ul className="text-gray-700 space-y-1">
-                <li>• Rapidité d'exécution</li>
-                <li>• Sens de l'éthique</li>
-                <li>• Travail sous pression</li>
-              </ul>
-            </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* Expériences */}
-        <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-gray-900 mb-6">Expériences</h2>
-          
-          <div className="space-y-6">
-            <div className="bg-white rounded-lg shadow-sm p-6">
-              <h3 className="text-xl font-semibold text-gray-900">Journaliste Senior</h3>
-              <p className="text-gray-600 mb-1">Daily Planet · Metropolis</p>
-              <p className="text-gray-500 text-sm mb-2">2015 - Présent</p>
-              <p className="text-gray-700">
-                Rédaction d'articles d'investigation sur les affaires politiques, économiques et sociales. 
-                Couverture des événements majeurs de la ville et interviews de personnalités publiques.
-              </p>
+        {data?.experiences && data.experiences.length > 0 && (
+          <section className="mb-12">
+            <h2 className="text-2xl font-semibold text-gray-900 mb-6">Expériences</h2>
+            
+            <div className="space-y-6">
+              {data.experiences.map((exp) => (
+                <div key={exp.id} className="bg-white rounded-lg shadow-sm p-6">
+                  <h3 className="text-xl font-semibold text-gray-900">{exp.role}</h3>
+                  <p className="text-gray-600 mb-1">{exp.company}</p>
+                  <p className="text-gray-500 text-sm mb-2">{exp.period}</p>
+                  {exp.description && (
+                    <p className="text-gray-700">{exp.description}</p>
+                  )}
+                </div>
+              ))}
             </div>
-
-            <div className="bg-white rounded-lg shadow-sm p-6">
-              <h3 className="text-xl font-semibold text-gray-900">Investigations indépendantes</h3>
-              <p className="text-gray-600 mb-1">Projets personnels</p>
-              <p className="text-gray-500 text-sm mb-2">2018 - Présent</p>
-              <p className="text-gray-700">
-                Recherches approfondies sur la corruption, les scandales corporatifs et les injustices sociales. 
-                Publication d'enquêtes exclusives révélant des vérités cachées au grand public.
-              </p>
-            </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* Études */}
-        <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-gray-900 mb-6">Études</h2>
-          
-          <div className="space-y-6">
-            <div className="bg-white rounded-lg shadow-sm p-6">
-              <h3 className="text-xl font-semibold text-gray-900">École de journalisme de Smallville</h3>
-              <p className="text-gray-600 mb-1">Master en Journalisme d'investigation</p>
-              <p className="text-gray-500 text-sm">2011 - 2013</p>
+        {data?.education && data.education.length > 0 && (
+          <section className="mb-12">
+            <h2 className="text-2xl font-semibold text-gray-900 mb-6">Études</h2>
+            
+            <div className="space-y-6">
+              {data.education.map((edu) => (
+                <div key={edu.id} className="bg-white rounded-lg shadow-sm p-6">
+                  <h3 className="text-xl font-semibold text-gray-900">{edu.institution}</h3>
+                  <p className="text-gray-600 mb-1">{edu.degree}</p>
+                  <p className="text-gray-500 text-sm">{edu.period}</p>
+                  {edu.description && (
+                    <p className="text-gray-700 mt-2">{edu.description}</p>
+                  )}
+                </div>
+              ))}
             </div>
-
-            <div className="bg-white rounded-lg shadow-sm p-6">
-              <h3 className="text-xl font-semibold text-gray-900">Lycée de Smallville</h3>
-              <p className="text-gray-600 mb-1">Baccalauréat général</p>
-              <p className="text-gray-500 text-sm">2007 - 2011</p>
-            </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* Projets */}
-        <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-gray-900 mb-6">Projets notables</h2>
-          
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-white rounded-lg shadow-sm p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Articles d'investigation</h3>
-              <ul className="text-gray-700 space-y-2">
-                <li>• Enquête sur LexCorp et ses pratiques douteuses</li>
-                <li>• Série sur la criminalité organisée à Metropolis</li>
-                <li>• Reportage sur les héros anonymes de la ville</li>
-              </ul>
+        {data?.projects && data.projects.length > 0 && (
+          <section className="mb-12">
+            <h2 className="text-2xl font-semibold text-gray-900 mb-6">Projets notables</h2>
+            
+            <div className="grid md:grid-cols-2 gap-6">
+              {data.projects.map((category) => (
+                <div key={category.id} className="bg-white rounded-lg shadow-sm p-6">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-2">{category.name}</h3>
+                  {category.items && category.items.length > 0 && (
+                    <ul className="text-gray-700 space-y-2">
+                      {category.items.map((item) => (
+                        <li key={item.id}>
+                          • {item.name}
+                          {item.description && (
+                            <span className="block text-sm text-gray-600 ml-4 mt-1">{item.description}</span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
             </div>
-
-            <div className="bg-white rounded-lg shadow-sm p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Dossiers spéciaux</h3>
-              <ul className="text-gray-700 space-y-2">
-                <li>• Impact des nouvelles technologies sur la société</li>
-                <li>• Portraits des citoyens qui changent Metropolis</li>
-                <li>• Analyse des politiques urbaines et leurs conséquences</li>
-              </ul>
-            </div>
-          </div>
-        </section>
+          </section>
+        )}
       </main>
     </div>
   );

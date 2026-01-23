@@ -441,18 +441,25 @@ export interface ApiResumeResume extends Struct.SingleTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    about: Schema.Attribute.Text;
     avatar: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    education: Schema.Attribute.Component<'resume.education', true>;
+    experiences: Schema.Attribute.Component<'resume.experience', true>;
     fullName: Schema.Attribute.String;
+    jobTitle: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::resume.resume'
     > &
       Schema.Attribute.Private;
+    location: Schema.Attribute.String;
+    projects: Schema.Attribute.Component<'resume.project-category', true>;
     publishedAt: Schema.Attribute.DateTime;
+    skills: Schema.Attribute.Component<'resume.skill-category', true>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;

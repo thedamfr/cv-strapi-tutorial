@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_resume_project_items",
+  "info": {
+    "displayName": "ProjectItem",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

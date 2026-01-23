@@ -23,6 +23,35 @@
     },
     "fullName": {
       "type": "string"
+    },
+    "jobTitle": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "about": {
+      "type": "text"
+    },
+    "skills": {
+      "type": "component",
+      "repeatable": true,
+      "component": "resume.skill-category"
+    },
+    "experiences": {
+      "type": "component",
+      "repeatable": true,
+      "component": "resume.experience"
+    },
+    "education": {
+      "type": "component",
+      "repeatable": true,
+      "component": "resume.education"
+    },
+    "projects": {
+      "type": "component",
+      "repeatable": true,
+      "component": "resume.project-category"
     }
   }
 }

@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_resume_skill_categories",
+  "info": {
+    "displayName": "SkillCategory",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "resume.skill-item"
+    }
+  }
+}

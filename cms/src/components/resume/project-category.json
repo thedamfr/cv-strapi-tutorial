@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_resume_project_categories",
+  "info": {
+    "displayName": "ProjectCategory",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "resume.project-item"
+    }
+  }
+}
